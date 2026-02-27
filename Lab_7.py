@@ -4,7 +4,7 @@ import json
 
 #Задание 1
 city_name = input('Enter city name: ')
-key = '2f44ab8d94825710392977b37c24d3ac'
+key = 'KEY'
 response = requests.post(f'https://api.openweathermap.org/data/2.5/weather?q={city_name}&appid={key}&units=metric')
 result = json.loads(response.text)
 
@@ -21,7 +21,7 @@ print(f'5. The air humidity is {weather_main["humidity"]}%.')
 
 
 #Задание 2
-key = '6a8e4147388d4b36b45cb9aa6c634bd8'
+key = 'KEY'
 response = requests.get(f'https://newsapi.org/v2/top-headlines?q=trump&apiKey={key}')
 response = response.json()
 
@@ -41,4 +41,5 @@ for i, article in enumerate(response['articles'][:], start=1):
     print(f"  Описание: {description}")
     print(f"  Ссылка: {url}")
     print(f"  Дата и время публикации: {published_at}")
+
     print('\n')
